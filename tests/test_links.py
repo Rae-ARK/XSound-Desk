@@ -20,15 +20,21 @@ def test_rfcomm_socket(model, channel):
     sock.recv.return_value = frame(Op.BATTERY, b"\x64", header=REPLY)
 
     async def use():
+        # Windows asyncio needs the real socket.socket type for its wakeup pipe.
+        adapter = SimpleNamespace(
+            AF_BLUETOOTH=31,
+            BTPROTO_RFCOMM=3,
+            SOCK_STREAM=socket.SOCK_STREAM,
+            socket=MagicMock(return_value=sock),
+        )
         with (
-            patch("xsound.links.sys.platform", "linux"),
-            patch.object(socket, "AF_BLUETOOTH", 31, create=True),
-            patch.object(socket, "BTPROTO_RFCOMM", 3, create=True),
-            patch.object(socket, "socket", return_value=sock),
-            patch("xsound.links.asyncio.sleep", AsyncMock()),
+            patch("xsound.links.sys", SimpleNamespace(platform="linux")),
+            patch("xsound.links.socket", adapter),
         ):
+            assert isinstance(socket.socket, type)
             async with bluetooth(model, classic=address) as link:
                 assert await read(link, model, Op.BATTERY) == b"\x64"
+        adapter.socket.assert_called_once_with(31, socket.SOCK_STREAM, 3)
         sock.connect.assert_called_once_with((address, channel))
         sock.sendall.assert_called_once_with(frame(Op.BATTERY))
         sock.__exit__.assert_called_once()
