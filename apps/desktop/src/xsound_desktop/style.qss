@@ -1,0 +1,33 @@
+QWidget {color: #19242c; font-size: 14px;}
+QWidget#desk {background: #f5f2eb;}
+QFrame#card {background: #fffefa; border: 1px solid #dedbd3; border-radius: 15px;}
+QLabel {background:transparent;}
+QLabel#title {font-size: 28px; letter-spacing: -1px; font-weight: 750;}
+QLabel#heading {font-size: 19px; font-weight: 700;}
+QLabel#meta {color: #53636a; font-size: 13px; font-weight: 550;}
+QLabel#accent {color: #b74310; font-size: 14px; font-weight: 700;}
+QLabel#tag {background:#ffebd8;color:#923506;padding:6px 12px;border-radius:11px;font-weight:650;}
+QPushButton, QComboBox, QLineEdit {border-radius: 7px; padding: 7px 12px;
+ background: #fffefa; border:1px solid #cbc9c1; min-height: 20px;}
+QComboBox {padding-right:24px;}
+QComboBox QAbstractItemView {background:#fffefa;color:#19242c;selection-background-color:#27404a;selection-color:#ffffff;}
+QPushButton {font-weight: 600;}
+QPushButton:hover {background: #f4ede2;}
+QPushButton#primary {background:#192d35; border:1px solid #192d35; color: white;}
+QPushButton#primary:hover {background:#33515b;}
+QPushButton#commit {color:white;background:#b94209;border:1px solid #b94209;}
+QPushButton#commit:hover {background:#993808;}
+QPushButton:focus, QLineEdit:focus, QComboBox:focus {border-color:#e16e31;}
+QPushButton:disabled, QPushButton#commit:disabled, QPushButton#primary:disabled,
+QComboBox:disabled, QLineEdit:disabled {color: #85847e;background:#edece7;border-color:#dcdad4;}
+QSlider::groove:vertical {width:5px;background:#dfdfd8;border-radius:2px;}
+QSlider::add-page:vertical {background:#e46522;border-radius:2px;}
+QSlider::handle:vertical:hover, QSlider::handle:vertical:focus {background:#bb420a;}
+QCheckBox {spacing:7px;padding: 3px 0;}
+QCheckBox:disabled, QLabel:disabled {color:#8a8a83;}
+QCheckBox::indicator {width:17px;height:17px;}
+QComboBox::drop-down {subcontrol-origin: padding; subcontrol-position: center right; border:0; width:22px;}
+QSlider {background-color:#fffefa; border:0;}
+QSlider::handle:vertical {background:#213640;margin:0 -9px; border:1px solid #fffefa; height:14px; border-radius:5px;}
+QSlider::sub-page:vertical {background:#e6e6df;border-radius:2px;}
+QComboBox::down-arrow { image: url("CARETPATH"); width:11px; height:8px; }

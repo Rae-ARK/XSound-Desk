@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/xsound_cli"]
+
+[project]
+name = "xsound-cli"
+version = "0.1.0"
+requires-python = ">=3.11"
+license = "LicenseRef-XSound-Personal"
+classifiers = ["Private :: Do Not Upload"]
+dependencies = ["xsound-core==0.1.0"]
+
+[project.scripts]
+xsound = "xsound_cli.main:main"
+
+[tool.uv.sources]
+xsound-core = { workspace = true }
